@@ -5,10 +5,11 @@ Estimasi Durasi Total: ± 7 - 8 Menit
 ===========================================================================
 
 1. HOOK PEMBUKA & PENGENALAN TIM (0:00 - 0:45)
-   - Cold-Open Hook (±10-15 detik):
-     Cuplikan cepat realita masalah parkir basement (antrean gerbang / cari slot lama)
-     ATAU cuplikan highlight singkat diorama SPCT AIoT (mobil masuk -> plat terdeteksi ->
-     palang terbuka -> LED slot menyala hijau -> bayar QRIS keluar).
+   - Cold-Open Hook (±10-15 detik — Fokus Masalah Parkir Konvensional):
+     Cuplikan cepat realita masalah parkir konvensional di area basement (pengendara
+     berputar lama mencari slot kosong, antrean gerbang karcis kertas, mesin kendaraan
+     menyala terus di ruang tertutup yang memicu penumpukan emisi gas buang) ->
+     tutup hook dengan pertanyaan pemantik singkat sebelum masuk perkenalan tim.
    - Pengenalan diri (Nama & NIM seluruh anggota tim):
      * Antonius Rimba Adiprihartanto  - 245314036
      * Ignatius Farrel Aditya Pratama - 245314037
