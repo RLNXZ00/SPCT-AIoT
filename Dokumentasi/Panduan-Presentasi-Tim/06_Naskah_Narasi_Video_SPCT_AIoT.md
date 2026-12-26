@@ -9,9 +9,9 @@
 | Peran Narator | Anggota Tim (NIM) | Bagian yang Dibawakan | Estimasi Durasi |
 | :---: | :--- | :--- | :---: |
 | **Anggota 1** | **Antonius Rimba Adiprihartanto** (`245314036`) | Babak 1 *(Hook Masalah & Pembukaan)* + Babak 2 *(Latar Belakang & Urgensi)* | ± 1 mnt 45 dtk |
-| **Anggota 2** | **Ignatius Farrel Aditya Pratama** (`245314037`) | Babak 3 *(Penjelasan Aplikasi SPCT AIoT — Segmen Video Animasi)* | ± 1 mnt 45 dtk |
-| **Anggota 3** | **Yohanes Paskalis Rafllyno** (`245314038`) | Babak 4 Skenario A, B, & C *(Demo Masuk, Parkir Valid, & Deteksi Anomali)* | ± 1 mnt 45 dtk |
-| **Anggota 4** | **Bintang Adistya Saputra** (`245314039`) | Babak 4 Skenario D & E *(Demo Keluar/QRIS & Manajer)* + Babak 5 & Babak 6 | ± 2 mnt 30 dtk |
+| **Anggota 2** | **Yohanes Paskalis Rafllyno** (`245314038`) | Babak 3 *(Penjelasan Aplikasi SPCT AIoT — Segmen Video Animasi)* | ± 1 mnt 45 dtk |
+| **Anggota 3** | **Bintang Adistya Saputra** (`245314039`) | Babak 4 Skenario A, B, & C *(Demo Masuk, Parkir Valid, & Deteksi Anomali)* | ± 1 mnt 45 dtk |
+| **Anggota 4** | **Ignatius Farrel Aditya Pratama** (`245314037`) | Babak 4 Skenario D & E *(Demo Keluar/QRIS & Manajer)* + Babak 5 & Babak 6 | ± 2 mnt 30 dtk |
 
 > **Catatan:** Pembagian nama di atas bersifat fleksibel — blok `[ANGGOTA 1]` hingga `[ANGGOTA 4]` dirancang modular jika tim ingin menukar urutan pembicara. Saat perkenalan di Babak 1, masing-masing anggota dianjurkan menyebutkan nama dan NIM-nya sendiri secara bergantian (atau disambung dengan *lower-third* teks di layar).
 
@@ -30,9 +30,9 @@
 - **Narasi (VO):**
   > “Halo, salam sejahtera untuk kita semua. Kami dari Program Studi Informatika, Fakultas Sains dan Teknologi, Universitas Sanata Dharma Yogyakarta. Perkenalkan, saya **Antonius Rimba Adiprihartanto**, NIM `245314036`...”
   > *(Dilanjutkan bergantian singkat 3–4 detik per anggota:)*
-  > — **Anggota 2:** “Saya **Ignatius Farrel Aditya Pratama**, NIM `245314037`.”
-  > — **Anggota 3:** “Saya **Yohanes Paskalis Rafllyno**, NIM `245314038`.”
-  > — **Anggota 4:** “Dan saya **Bintang Adistya Saputra**, NIM `245314039`.”
+  > — **Anggota 2:** “Saya **Yohanes Paskalis Rafllyno**, NIM `245314038`.”
+  > — **Anggota 3:** “Saya **Bintang Adistya Saputra**, NIM `245314039`.”
+  > — **Anggota 4:** “Dan saya **Ignatius Farrel Aditya Pratama**, NIM `245314037`.”
   > — **Anggota 1 (menyambung):** “Pada video ini, kami akan memaparkan konsep, arsitektur, sekaligus demonstrasi nyata dari sistem yang telah kami bangun: **SPCT AIoT — Sistem Parkir Cerdas Terintegrasi Berbasis AIoT**.”
 
 ---
@@ -56,12 +56,12 @@
   >
   > **Dan kelima**, kemacetan di gerbang keluar akibat verifikasi manual dan transaksi tunai.
   >
-  > Karena itulah dibutuhkan sebuah sistem manajemen parkir yang sepenuhnya *paperless*, terkontrol secara waktu nyata, dan terukur dampaknya bagi lingkungan. Untuk memahami bagaimana **SPCT AIoT** bekerja di balik layar, rekan saya **Farrel** akan menjelaskannya melalui animasi arsitektur berikut.”
+  > Karena itulah dibutuhkan sebuah sistem manajemen parkir yang sepenuhnya *paperless*, terkontrol secara waktu nyata, dan terukur dampaknya bagi lingkungan. Untuk memahami bagaimana **SPCT AIoT** bekerja di balik layar, rekan saya **Rafllyno** akan menjelaskannya melalui animasi arsitektur berikut.”
 
 ---
 
 ## BABAK 3 — PENJELASAN APLIKASI SPCT AIoT *(SEGMEN VIDEO ANIMASI)* *(1:45 – 3:30)*
-**Narator:** Anggota 2 — *Ignatius Farrel Aditya Pratama (`245314037`)*
+**Narator:** Anggota 2 — *Yohanes Paskalis Rafllyno (`245314038`)*
 
 ### Adegan 3.1 — 3 Pilar Teknologi AIoT *(1:45 – 2:15)*
 - **Visual / Animasi:** Layar *Dark Slate* (`#0b1220`) menampilkan 3 blok besar menyala bergantian: **Edge AI** *(Amber — ikon mata/kamera)*, **Central Server & Aplikasi** *(Emerald — ikon otak/server)*, dan **IoT Controller ESP32** *(Cyan/Ungu — ikon mikrokontroler/sensor)*.
@@ -97,7 +97,7 @@
 ### Adegan 3.4 — Transisi Animasi ke Demo Nyata *(3:20 – 3:30)*
 - **Visual / Animasi:** *Zoom-in* pada animasi denah 4 slot diorama (`B1-01`, `B1-02`, `M1-01`, `M1-02`) lalu *fade/morph transition* langsung ke rekaman kamera nyata diorama fisik di atas meja.
 - **Narasi (VO):**
-  > “Sistem kami bahkan mendukung dua mode operasi: mode **FULL_APP** berkapasitas 96 slot pada 3 lantai, serta mode **IOT_DIORAMA** yang terhubung langsung ke 4 slot fisik. Sekarang, mari kita buktikan mekanismenya secara langsung pada diorama bersama **Rafllyno**.”
+  > “Sistem kami bahkan mendukung dua mode operasi: mode **FULL_APP** berkapasitas 96 slot pada 3 lantai, serta mode **IOT_DIORAMA** yang terhubung langsung ke 4 slot fisik. Sekarang, mari kita buktikan mekanismenya secara langsung pada diorama bersama **Bintang**.”
 
 ---
 
@@ -105,14 +105,14 @@
 > **Format Visual Utama:** **Split-Screen** *(60% kamera menyorot diorama fisik ESP32 + 40% rekaman layar Kiosk/Web dalam Dark Mode 1920×1080)*.
 
 ### Bagian 1 Demo — Skenario A, B, & C *(3:30 – 5:15)*
-**Narator:** Anggota 3 — *Yohanes Paskalis Rafllyno (`245314038`)*
+**Narator:** Anggota 3 — *Bintang Adistya Saputra (`245314039`)*
 
 #### Skenario A — Gerbang Masuk & Edge ALPR *(3:30 – 4:05)*
 - **Cue Aksi Diorama & Layar:**
   1. Letakkan mobil miniatur di depan Gate 1 (Masuk Mobil), arahkan plat ke kamera Edge ALPR.
   2. Tekan **Push Button Gate 1** → perlihatkan Kiosk Masuk (`AllocatingSlotPage` → `NavigationPage` rute A\*), Servo Gate 1 terbuka, OLED Ch 0 terupdate, dan LED slot `B1-01` menyala **KUNING**.
 - **Narasi (VO):**
-  > “Terima kasih, Farrel. Sekarang kita berada dalam mode **IOT_DIORAMA** dengan 4 slot fisik aktif: dua slot mobil dan dua slot motor.
+  > “Terima kasih, Rafllyno. Sekarang kita berada dalam mode **IOT_DIORAMA** dengan 4 slot fisik aktif: dua slot mobil dan dua slot motor.
   >
   > Pada **skenario pertama**, sebuah mobil berhenti di Gerbang Masuk dan menekan tombol fisik gerbang. *[cue: tekan tombol Gate 1]*
   >
@@ -139,12 +139,12 @@
   >
   > Petugas cukup mengklik petak yang bermasalah untuk membuka **Modal Kamera Pemantau** guna memverifikasi kondisi fisik di lapangan secara visual. Khusus pada slot berstatus anomali, tersedia tombol cepat **‘Tangani’** yang langsung membawa petugas ke halaman **Log Anomali** untuk menindaklanjuti dan menandai kejadian selesai secara terdokumentasi.
   >
-  > Berikutnya, bagaimana proses keluar, pembayaran nirkontak, hingga pemantauan di sisi Manajer? Akan dilanjutkan oleh **Bintang**.”
+  > Berikutnya, bagaimana proses keluar, pembayaran nirkontak, hingga pemantauan di sisi Manajer? Akan dilanjutkan oleh **Farrel**.”
 
 ---
 
 ### Bagian 2 Demo — Skenario D & E *(5:15 – 6:15)*
-**Narator:** Anggota 4 — *Bintang Adistya Saputra (`245314039`)*
+**Narator:** Anggota 4 — *Ignatius Farrel Aditya Pratama (`245314037`)*
 
 #### Skenario D — Gerbang Keluar & Pembayaran Nirkontak (QRIS, OLED & E-Money) *(5:15 – 5:55)*
 - **Cue Aksi Diorama & Layar:**
@@ -153,7 +153,7 @@
   3. Lakukan pembayaran via **Scan HP (`/p/{code}`)** atau **Midtrans Sandbox** (atau tunjukkan tap **E-Money** → layar `TRANSAKSI BERHASIL` — dan jika sempat sebutkan validasi `TRANSAKSI GAGAL · SALDO TIDAK MENCUKUPI`).
   4. Tunjukkan **Servo Gate 3 terbuka** dan **LED slot B1-01 padam (OFF)**.
 - **Narasi (VO):**
-  > “Terima kasih, Rafllyno. Pada **skenario keempat**, kendaraan dari slot **B1-01** menuju Gerbang Keluar dan menekan tombol keluar. *[cue: tekan tombol Gate 3]*
+  > “Terima kasih, Bintang. Pada **skenario keempat**, kendaraan dari slot **B1-01** menuju Gerbang Keluar dan menekan tombol keluar. *[cue: tekan tombol Gate 3]*
   >
   > Kamera Edge ALPR kembali membaca plat nomor, mencocokkannya dengan transaksi aktif, lalu menghitung durasi serta tarif otomatis — di mana parkir singkat di bawah sepuluh menit otomatis gratis melalui fitur **Grace Period**.
   >
@@ -169,7 +169,7 @@
 ---
 
 ## BABAK 5 — KEUNGGULAN, PEMBEDA, & EFISIENSI SISTEM *(6:15 – 7:15)*
-**Narator:** Anggota 4 — *Bintang Adistya Saputra (`245314039`)*
+**Narator:** Anggota 4 — *Ignatius Farrel Aditya Pratama (`245314037`)*
 
 - **Visual / Shot:** Tampilkan **Tabel Perbandingan Grafis** yang rapi (*Parkir Konvensional* vs *Parkir Modern Umum* vs **SPCT AIoT**) dengan tanda centang hijau menyoroti 5 keunggulan utama.
 - **Narasi (VO):**
@@ -188,7 +188,7 @@
 ---
 
 ## BABAK 6 — KESIMPULAN & REKOMENDASI PENGEMBANGAN *(7:15 – 8:00)*
-**Narator:** Anggota 4 — *Bintang Adistya Saputra (`245314039`)* *(bisa ditutup bersama keempat anggota di akhir)*
+**Narator:** Anggota 4 — *Ignatius Farrel Aditya Pratama (`245314037`)* *(bisa ditutup bersama keempat anggota di akhir)*
 
 - **Visual / Shot:** Ringkasan 3 poin rekomendasi pengembangan muncul di layar, lalu ditutup tampilan keempat anggota tim (atau *Outro Card* logo **SPCT AIoT**, link repositori `github.com/RLNXZ00/SPCT-AIoT`, dan nama Universitas Sanata Dharma 2026).
 - **Narasi (VO):**
