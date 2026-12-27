@@ -1,18 +1,18 @@
-// Import hook useLocation dan useNavigate dari react-router-dom untuk membaca parameter dan navigasi
+// Import hook useLocation dan useNavigate dari react-router-dom untuk membaca parameter dan navigasi otomatis
 import { useLocation, useNavigate } from 'react-router-dom';
 // Import hook useCallback, useEffect, dan useState dari React untuk mengelola state waktu, hitung mundur, dan timer
 import { useCallback, useEffect, useState } from 'react';
 // Import logo resmi Smart Parking
 import logoSmartParking from '../assets/Logo.png';
-// Import ikon vektor SVG standar Figma
-import { ArrowLeftIcon, BanknoteIcon, CheckCircleIcon, ClockIcon } from '../components/KioskIcons';
+// Import ikon vektor SVG standar tampilan display kiosk
+import { BanknoteIcon, CheckCircleIcon, ClockIcon } from '../components/KioskIcons';
 // Import utilitas pencatat ID event keluar agar layar gerbang tidak memantul kembali ke halaman sukses
 import { markExitEventHandled } from '../utils/exitEventGuard';
 
-// Durasi tunggu otomatis (detik) sebelum layar konfirmasi keluar kembali ke gerbang
+// Durasi tunggu otomatis (detik) sebelum layar display kembali ke layar standby gerbang keluar
 const AUTO_RETURN_SECONDS = 10;
 
-// Deklarasi fungsi komponen publik ExitSuccessPage untuk menampilkan konfirmasi sukses pembayaran keluar
+// Deklarasi fungsi komponen publik ExitSuccessPage untuk menampilkan informasi konfirmasi pembayaran lunas (murni display TV tanpa tombol sentuh)
 export default function ExitSuccessPage() {
   // Membaca parameter state rute yang dikirim dari ExitScanPage atau ExitPaymentPage
   const location = useLocation();
@@ -33,7 +33,7 @@ export default function ExitSuccessPage() {
   // State hitung mundur real-time (10 -> 0 detik) selaras dengan bilah progres bawah
   const [secondsLeft, setSecondsLeft] = useState(AUTO_RETURN_SECONDS);
 
-  // Fungsi callback kembaliKeGerbang untuk memastikan ID event ditandai selesai lalu mengganti rute ke gerbang keluar
+  // Fungsi callback kembaliKeGerbang untuk menandai event selesai lalu kembali otomatis ke layar standby gerbang
   const kembaliKeGerbang = useCallback(() => {
     // Catat seluruh ID sesi/grace ke guard persisten sebelum meninggalkan halaman sukses
     markExitEventHandled(handledGraceEventId, handledSessionId);
@@ -43,7 +43,7 @@ export default function ExitSuccessPage() {
 
   // Hook useEffect untuk menandai event keluar telah tampil serta menjalankan timer auto-return 10 detik
   useEffect(() => {
-    // Tandai segera saat halaman sukses terpasang agar reload atau tombol kembali tidak memicu loop ulang
+    // Tandai segera saat halaman sukses terpasang agar reload tidak memicu loop ulang
     markExitEventHandled(handledGraceEventId, handledSessionId);
 
     // Jadwalkan perpindahan otomatis kembali ke layar gerbang keluar tepat setelah 10 detik
@@ -67,9 +67,9 @@ export default function ExitSuccessPage() {
 
   return (
     <div className="min-h-screen w-screen flex flex-col items-center justify-center relative overflow-hidden text-slate-100 select-none px-6 py-8">
-      {/* Kartu konfirmasi pembayaran lunas modern bergaya matte hairline */}
+      {/* Kartu informasi pembayaran lunas murni display TV tanpa elemen tombol interaktif */}
       <main className="kiosk-surface relative z-10 w-full max-w-lg rounded-2xl p-7 sm:p-8 flex flex-col items-center text-center overflow-hidden">
-        {/* Identitas brand & status gerbang tanpa kotak pil mono berlebihan */}
+        {/* Identitas brand & status gerbang terbuka */}
         <div className="flex items-center gap-2.5 mb-5">
           <img src={logoSmartParking} alt="Logo SPCT AIoT" width="28" height="28" className="w-7 h-7 object-contain" />
           <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-400">
@@ -129,22 +129,13 @@ export default function ExitSuccessPage() {
           </div>
         </div>
 
-        {/* Tombol kembali & progres auto-return */}
-        <button
-          type="button"
-          onClick={kembaliKeGerbang}
-          className="kiosk-btn-entry mt-5 h-11 px-5 rounded-xl w-full flex items-center justify-center gap-2 text-sm font-semibold cursor-pointer"
-        >
-          <ArrowLeftIcon className="w-4 h-4" />
-          <span>Kembali ke Layar Gerbang</span>
-        </button>
-
-        <div className="w-full mt-4 flex flex-col gap-1.5">
-          <div className="w-full h-1 rounded-full bg-white/[0.07] overflow-hidden">
+        {/* Bilah progres dan hitung mundur otomatis kembali ke layar gerbang */}
+        <div className="w-full mt-6 flex flex-col gap-2">
+          <div className="w-full h-1.5 rounded-full bg-white/[0.07] overflow-hidden">
             <div className="h-full rounded-full bg-emerald-500 animate-progress-10s" />
           </div>
-          <span className="text-[11px] font-mono text-slate-400 tabular-nums">
-            Otomatis kembali dalam {secondsLeft} detik
+          <span className="text-xs font-mono text-slate-400 tabular-nums">
+            Layar kembali otomatis dalam {secondsLeft} detik
           </span>
         </div>
       </main>
