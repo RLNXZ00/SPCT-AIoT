@@ -7,16 +7,33 @@ REM =========================================================================
 REM Mendukung 2 cara pemakaian:
 REM   1) Interaktif (klik ganda / tanpa argumen): switch_mode.bat
 REM   2) Cepat via argumen terminal:
-REM        switch_mode.bat mqtt     -> Jalankan Mosquitto (D:\mosquitto_lokal.conf)
+REM        switch_mode.bat mqtt     -> Jalankan Mosquitto (mosquitto_lokal.conf)
 REM        switch_mode.bat full     -> Pindah ke Mode Aplikasi Penuh (FULL_APP)
 REM        switch_mode.bat iot      -> Pindah ke Mode Diorama IoT 4 Slot (IOT_DIORAMA)
 REM        switch_mode.bat status   -> Tampilkan status mode, MQTT, dan 4 sensor
 REM        switch_mode.bat reset    -> Reset bersih 4 slot fisik & filler diorama
 REM =========================================================================
 
+set "SCRIPT_DIR=%~dp0"
+if "%SCRIPT_DIR:~-1%"=="\" set "SCRIPT_DIR=%SCRIPT_DIR:~0,-1%"
+for %%D in ("%SCRIPT_DIR%\..") do set "ROOT_DIR=%%~fD"
+
 set "BACKEND_URL=http://localhost:8081"
 set "MOSQUITTO_EXE=C:\Program Files\mosquitto\mosquitto.exe"
-set "MOSQUITTO_CONF=D:\mosquitto_lokal.conf"
+if not exist "%MOSQUITTO_EXE%" (
+  for /f "usebackq delims=" %%M in (`where mosquitto 2^>nul`) do (
+    if not exist "%MOSQUITTO_EXE%" set "MOSQUITTO_EXE=%%M"
+  )
+)
+
+set "MOSQUITTO_CONF="
+if exist "%ROOT_DIR%\mosquitto_lokal.conf" (
+  set "MOSQUITTO_CONF=%ROOT_DIR%\mosquitto_lokal.conf"
+) else if exist "%ROOT_DIR%\mosquitto_lokal.conf.txt" (
+  set "MOSQUITTO_CONF=%ROOT_DIR%\mosquitto_lokal.conf.txt"
+) else if exist "D:\mosquitto_lokal.conf" (
+  set "MOSQUITTO_CONF=D:\mosquitto_lokal.conf"
+)
 
 REM Cek apakah pengguna memanggil skrip dengan argumen langsung
 if /I "%~1"=="mqtt"   goto :CLI_MQTT
@@ -41,7 +58,7 @@ echo   [5] Uji Buka / Tutup Servo Gerbang (1..4)
 echo   [6] Uji Warna LED MKH Slot         (1..4: OFF/KUNING/HIJAU/MERAH_KEDIP)
 echo   [7] Atur Threshold Jarak HC-SR04   (cm)
 echo   [8] Ubah Alamat Backend URL        (Saat ini: %BACKEND_URL%)
-echo   [9] Jalankan Broker MQTT Lokal     (Mosquitto - D:\mosquitto_lokal.conf)
+echo   [9] Jalankan Broker MQTT Lokal     (Mosquitto)
 echo   [0] Keluar
 echo.
 set /p "PILIH=Pilih menu [0-9]: "
@@ -207,6 +224,10 @@ REM -------------------------------------------------------------------------
 :RUN_MOSQUITTO
 if not exist "%MOSQUITTO_EXE%" (
   echo [GAGAL] File tidak ditemukan: %MOSQUITTO_EXE%
+  exit /b 1
+)
+if not defined MOSQUITTO_CONF (
+  echo [GAGAL] Konfigurasi mosquitto_lokal.conf tidak ditemukan di folder proyek maupun D:\.
   exit /b 1
 )
 if not exist "%MOSQUITTO_CONF%" (

@@ -4,7 +4,7 @@ REM LAUNCHER 1-KLIK SERVER PUSAT SPCT AIOT (WINDOWS)
 REM ============================================================================
 REM Jalankan berkas ini (disarankan: Klik Kanan -> Run as Administrator) pada
 REM Laptop Server Pusat untuk menyalakan seluruh layanan secara otomatis:
-REM   1. Broker MQTT Mosquitto (0.0.0.0:1883 via D:\mosquitto_lokal.conf)
+REM   1. Broker MQTT Mosquitto (0.0.0.0:1883 via mosquitto_lokal.conf)
 REM   2. Backend Spring Boot   (Port 8081)
 REM   3. Dashboard Web Petugas & Manajer (Port 5173 HTTPS LAN)
 REM   4. Aplikasi Kiosk Masuk & Keluar   (Port 5174 HTTP LAN)
@@ -44,13 +44,28 @@ taskkill /F /IM mosquitto.exe >nul 2>&1
 timeout /t 1 /nobreak >nul
 
 set "MOSQ_EXE=C:\Program Files\mosquitto\mosquitto.exe"
-set "MOSQ_CONF=D:\mosquitto_lokal.conf"
+if not exist "%MOSQ_EXE%" (
+    for /f "usebackq delims=" %%M in (`where mosquitto 2^>nul`) do (
+        if not exist "%MOSQ_EXE%" set "MOSQ_EXE=%%M"
+    )
+)
+
+set "MOSQ_CONF="
+if exist "%ROOT_DIR%\mosquitto_lokal.conf" (
+    set "MOSQ_CONF=%ROOT_DIR%\mosquitto_lokal.conf"
+) else if exist "%ROOT_DIR%\mosquitto_lokal.conf.txt" (
+    set "MOSQ_CONF=%ROOT_DIR%\mosquitto_lokal.conf.txt"
+) else if exist "D:\mosquitto_lokal.conf" (
+    set "MOSQ_CONF=D:\mosquitto_lokal.conf"
+)
+
 if exist "%MOSQ_EXE%" (
-    if exist "%MOSQ_CONF%" (
-        start "SPCT - Broker MQTT Mosquitto (1883)" /D "C:\Program Files\mosquitto" cmd /c "title SPCT - Broker MQTT Mosquitto (1883) & mosquitto.exe -c %MOSQ_CONF% -v"
+    if defined MOSQ_CONF (
+        for %%F in ("%MOSQ_EXE%") do set "MOSQ_DIR=%%~dpF"
+        start "SPCT - Broker MQTT Mosquitto (1883)" /D "!MOSQ_DIR!" cmd /c "title SPCT - Broker MQTT Mosquitto (1883) & "%MOSQ_EXE%" -c "%MOSQ_CONF%" -v"
         echo       [OK] Mosquitto dijalankan di 0.0.0.0:1883 ^(konfigurasi: %MOSQ_CONF%^).
     ) else (
-        echo       [PERINGATAN] Berkas %MOSQ_CONF% tidak ditemukan. Mosquitto dilewati.
+        echo       [PERINGATAN] Berkas mosquitto_lokal.conf tidak ditemukan di folder proyek maupun D:\. Mosquitto dilewati.
     )
 ) else (
     echo       [PERINGATAN] %MOSQ_EXE% tidak ditemukan. Mosquitto dilewati.
