@@ -49,7 +49,7 @@
 const char* WIFI_SSID   = "Kost Pandawa";        // Nama jaringan Wi-Fi lokal diorama
 const char* WIFI_PASS   = "KostPandawa4";        // Kata sandi jaringan Wi-Fi lokal
 
-const char* MQTT_BROKER = "192.168.100.17";      // Alamat IP Wi-Fi PC broker Mosquitto lokal
+const char* MQTT_BROKER = "192.168.100.15";      // Alamat IP Wi-Fi PC broker Mosquitto lokal
 const int   MQTT_PORT   = 1883;                  // Port standar protokol MQTT
 const char* BASE_TOPIC  = "esp32/parkir/proyek4"; // Prefix topik dasar MQTT diorama
 
